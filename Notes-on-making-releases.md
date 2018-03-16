@@ -1,6 +1,6 @@
 ### Tagging a release
 
-Use an annotated tag a release from the command-line with, e.g., `tag -a v1.12-dev.0 -m "version 1.12-dev.0"`.  This will make git describe output look nicer.  The GitHub interface appears to create lightweight tags.
+Use an annotated tag when tagging a release.  Do this from the command-line with, e.g., `tag -a v1.12-dev.0 -m "version 1.12-dev.0"`.  This will make git describe output look nicer.  The GitHub interface appears to create lightweight tags.
 
 ### Upload a release asset with curl
 
