@@ -11,8 +11,7 @@ Look up the release via, e.g., https://api.github.com/repos/Clozure/ccl/releases
 
 ### Mac App Store
 
-Prepare release as normal, being sure to edit level-1/version.lisp as needed.  Note that for the Mac App Store,
-`(format nil "~d.~d~@[.~a~]" *openmcl-major-version* *openmcl-minor-version* *openmcl-revision*)` needs to look like "1.12" or "1.12.1".
+Prepare for a new release as normal.  As an additional step, you have to update the function `fake-cfbundle-path` in the file `ide-bundle.lisp`.  Bump the value of `bundle-version` as needed.
 
 Start up Lisp, do `(push :mac-app-store *features*)` and then `(require 'cocoa-application)`.  When that's done, run `scripts/make-store-app`.  This requires there to be the appropriate certificates from Apple in your local keychain.  This will produce a file named `ccl.pkg`.
 
