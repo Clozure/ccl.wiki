@@ -11,7 +11,7 @@ I always have to figure this out every time I install a new Linux box.
 
 Addition:
 
-That doesn't actually do the trick. I got a the error
+That doesn't actually do the trick. I got the error
 ```
 /usr/include/features-time64.h:20:10: fatal error: bits/wordsize.h: No such file or directory
 ```
