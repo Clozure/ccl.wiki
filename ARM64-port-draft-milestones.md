@@ -1,5 +1,14 @@
 An ARM64 port will take at the very least 3 to 4 months. This claim is based on past estimates from Gary Byers, who is a genius programmer and more familiar with the implementation of CCL than anyone. Less wizardly programmers will necessarily require more time.
 
+## Document the architecture. Much will be taken from PPC-64, but will there be changes? It should at least be written down.
+* Tagging system
+* Register conventions
+* Stack layout
+* Calling conventions
+* Something about tail-call optimization?
+* Something about unwind-protect?
+* Something about atomic code & interruptibility?
+
 ## Editing code & building infrastructure
 This will involve a fair amount of work, including
 * Implementing the assembler and disassembler
