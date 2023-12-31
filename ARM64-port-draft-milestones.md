@@ -46,3 +46,12 @@ The file l1-streams is the first thing in the loading sequence that makes signif
 
 ## Self-bootstrap
 The ARM64 lisp can re-compile itself.
+
+## Tests might be useful... see: https://github.com/sbcl/sbcl/tree/master/tests
+* Test framework for correct execution of Common Lisp and the CCL extensions
+* Execute selected programs to test their working
+* Stability tests for garbage collection, memory management, error handling, I/O, image saving/restarting, ...
+* Performance tests to identify bottlenecks
+
+
+
