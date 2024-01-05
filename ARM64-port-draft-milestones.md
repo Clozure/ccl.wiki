@@ -21,6 +21,48 @@ This will involve a fair amount of work, including
 
  There will not be much visible progress at this stage, except for a lot of commits. This step is likely to take an easy 6 to 8 weeks on its own.
 
+## Cross assemble simple LAP functions
+When the 32-bit ARM port was coming up, this was an early milestone. A 64-bit ARM port will need a similar one.
+```
+(let* ((*target-backend* (find-backend  :linuxarm)))
+ (%define-arm-lap-function
+  'fact
+  '((let ((n arg_z))
+      (check-nargs 1)
+      l0
+      (cmp n ($ 0))
+      (moveq arg_z '1)
+      (bxeq lr)
+      (build-lisp-frame imm0)
+      (vpush1 arg_z)
+      (sub arg_z arg_z '1)
+      (bl l0)
+      (vpop1 arg_y)
+      (restore-lisp-frame imm0)
+      (mov pc
+           ($ (arm-subprimitive-address '.spbuiltin-times)))))))
+#<XFUNCTION #xCFBEC6E>
+? (uvref * 1)
+#<XCODE-VECTOR #xCFBEC2E>
+? (dotimes (i (uvsize *)) (format t "~&~d: #x~8,'0x" i (uvref * i)))
+0: #xE3502004
+1: #x17F001F0
+2: #xE3504000
+3: #x03A04004
+4: #x012FFF1E
+5: #xE3A00013
+6: #xE92D4C01
+7: #xE52A4004
+8: #xE2444004
+9: #xEBFFFFF7
+10: #xE49A5004
+11: #xE8BD4C01
+12: #xE3A0FCA5
+13: #x00000000
+14: #x0000003C
+NIL
+?
+```
 ## Cross compile simple lambdas
 Produce reasonable-looking results from examples like
 ```lisp
