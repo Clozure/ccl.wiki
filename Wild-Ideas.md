@@ -29,5 +29,15 @@ Built-in SSL streams.
 
 Fast, built-in SHA-256.
 
+## Floating-point
+Adhere to ISO/IEC 10967-1:2012 (Language independent arithmetic) standard (including IEEE-754). Marco Antoniotti shows the way in his paper: [Why You Cannot (Yet) Write an "Interval Arithmetic" Library in Common Lisp](https://arxiv.org/abs/2003.03831).
 
+Implement a true long-float (C long double, often IEEE-745 quadruple precision.  CMUCL has an implementation) and most compilers now support long floats in some form or another.
 
+## FFI
+Make importing C/C++ a seamless experience.
+
+Include all the [C23 math functions](https://en.cppreference.com/w/c/numeric/math), where they don't already exist in ANSI-CL.  This seems like a no-brainer, since all we have to do is expose the existing libc functions.  Examples include tgamma and lgamma.
+
+## Other
+Implement simple-streams (optional).  It really is a better design, SBCL has it partially, maybe provide it as an optional module.
