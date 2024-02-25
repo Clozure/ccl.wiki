@@ -1,0 +1,261 @@
+* Register Usage
+
+** Intel x86-64 (see #P"ccl:compiler;X86;X8664;x8664-arch.lisp")
+
+Non-volatile registers (callee-save): rax, rcx, rdx, rbx [in the old register allocator].
+
+NOTE: In the new register allocator (called "linear-scan" or "stack-access"), 
+all registers are considered volatile (caller-save), and register values are never implicitly preserved across function calls.
+
+	
+| Intel Name | CCL Name                                          | Boxed | Unboxed | Width | Comments |
+|------------|---------------------------------------------------|-------|---------|-------|----------|
+| rax        | imm0                                              |       |         | 64    |          |
+| rcx        | imm2                                              |       |         | 64    |          |
+| rdx        | imm1                                              |       |         | 64    |          |
+| rbx        | temp0, fname[3], next-method-context[2], allocptr |       |         | 64    |          |
+| rsp        | Intel stack pointer                               |       |         | 64    |          |
+| rbp        | Intel frame pointer [5]                           |       |         | 64    |          |
+| rsi        | arg_z Last function argument                     |       |         | 64    |          |
+| rdi        | arg_y Next-to-last function argument             |       |         | 64    |          |
+| r8         | arg_x Next-to-next-to-last function argument     |       |         | 64    |          |
+| r9         | temp1, xfn [4]                                    |       |         | 64    |          |
+| r10        | temp2, ra0 [4]                                    |       |         | 64    |          |
+| r11        | rcontext, temp6                                   |       |         | 64    |          |
+| r12        | arg_w                                            |       |         | 64    |          |
+| r13        | fn, ra1 [4]                                       |       |         | 64    |          |
+| r14        | temp4                                             |       |         | 64    |          |
+| r15        | temp3                                             |       |         | 64    |          |
+| eax        |                                                   |       |         | 32    |          |
+| ecx        | nargs                                             |       |         | 32    |          |
+| edx        | imm1.l                                            |       |         | 32    |          |
+| ebx        | temp0.l                                           |       |         | 32    |          |
+| esp        |                                                   |       |         | 32    |          |
+| ebp        |                                                   |       |         | 32    |          |
+| esi        |                                                   |       |         | 32    |          |
+| edi        | arg_y.l                                          |       |         | 32    |          |
+| r8d        | arg_x.l                                          |       |         | 32    |          |
+| r9d        | temp1.l                                           |       |         | 32    |          |
+| r10d       | ra0.l                                             |       |         | 32    |          |
+| r11d       | temp6.l                                           |       |         | 32    |          |
+| r12d       | arg_w.l                                          |       |         | 32    |          |
+| r13d       | fn.l                                              |       |         | 32    |          |
+| r14d       | temp4.l                                           |       |         | 32    |          |
+| r15d       | temp3.l                                           |       |         | 32    |          |
+| ax         | imm0.w                                            |       |         | 16    |          |
+| cx         | imm2.w                                            |       |         | 16    |          |
+| dx         | imm1.w                                            |       |         | 16    |          |
+| bx         | temp0.w                                           |       |         | 16    |          |
+| sp         |                                                   |       |         | 16    |          |
+| bp         |                                                   |       |         | 16    |          |
+| si         |                                                   |       |         | 16    |          |
+| di         |                                                   |       |         | 16    |          |
+| r8w        | arg_x.w                                          |       |         | 16    |          |
+| r9w        | temp1.w                                           |       |         | 16    |          |
+| r10w       | temp2.w                                           |       |         | 16    |          |
+| r11w       | temp6.w                                           |       |         | 16    |          |
+| r12w       | arg_w.w                                          |       |         | 16    |          |
+| r13w       | fn.w                                              |       |         | 16    |          |
+| r14w       | temp4.w                                           |       |         | 16    |          |
+| r15w       | temp3.w                                           |       |         | 16    |          |
+| al         | imm0.b                                            |       |         | 8     |          |
+| cl         | imm2.b                                            |       |         | 8     |          |
+| dl         | imm1.b                                            |       |         | 8     |          |
+| bl         | temp0.b                                           |       |         | 8     |          |
+| spl        |                                                   |       |         | 8     |          |
+| bpl        |                                                   |       |         | 8     |          |
+| sil        |                                                   |       |         | 8     |          |
+| dil        |                                                   |       |         | 8     |          |
+| r8b        | arg_x.b                                          |       |         | 8     |          |
+| r9b        | temp1.b                                           |       |         | 8     |          |
+| r10b       | ra0.b                                             |       |         | 8     |          |
+| r11b       | temp6.b                                           |       |         | 8     |          |
+| r12b       | arg_w.b                                          |       |         | 8     |          |
+| r13b       | fn.b                                              |       |         | 8     |          |
+| r14b       | temp4.b                                           |       |         | 8     |          |
+| r15b       | temp3.b                                           |       |         | 8     |          |
+| ah         | ah                                                |       |         | 8     |          |
+| bh         | bh                                                |       |         | 8     |          |
+| ch         | ch                                                |       |         | 8     |          |
+| dh         | dh                                                |       |         | 8     |          |
+| xmm0       | fp0                                               |       |         |       |          |
+| xmm1       | fp1                                               |       |         |       |          |
+| xmm2       | fp2                                               |       |         |       |          |
+| xmm3       | fp3                                               |       |         |       |          |
+| xmm4       | fp4                                               |       |         |       |          |
+| xmm5       | fp5                                               |       |         |       |          |
+| xmm6       | fp6                                               |       |         |       |          |
+| xmm7       | fp7                                               |       |         |       |          |
+| xmm8       | fp8                                               |       |         |       |          |
+| xmm9       | fp9                                               |       |         |       |          |
+| xmm10      | fp10                                              |       |         |       |          |
+| xmm11      | fp11                                              |       |         |       |          |
+| xmm12      | fp12                                              |       |         |       |          |
+| xmm13      | fp13                                              |       |         |       |          |
+| xmm14      | fp14                                              |       |         |       |          |
+| xmm15      | fp15, fpzero                                      |       |         |       |          |
+| mmx0       |                                                   |       |         |       |          |
+| mmx1       |                                                   |       |         |       |          |
+| mmx2       |                                                   |       |         |       |          |
+| mmx3       |                                                   |       |         |       |          |
+| mmx4       |                                                   |       |         |       |          |
+| mmx5       |                                                   |       |         |       |          |
+| mmx6       |                                                   |       |         |       |          |
+| mmx7       | stack-temp                                        |       |         |       |          |
+| cs         |                                                   |       |         |       |          |
+| dx         |                                                   |       |         |       |          |
+| ss         |                                                   |       |         |       |          |
+| es         |                                                   |       |         |       |          |
+| fs         |                                                   |       |         |       |          |
+| gs         |                                                   |       |         |       |          |
+| rip        |                                                   |       |         |       |          |
+|------------|---------------------------------------------------|-------|---------|-------|----------|
+  
+
+[2] Only for CLOS methods  
+
+[3] FNAME is only meaningful when calling globally named functions through the function cell of a symbol.
+    next-method-context is never needed in that case.    
+ 
+[4] We rely one at least one of %ra0/%fn pointing to the current function
+    (or to a TRA that references the function) at all times.  When we
+    tail call something, we want %RA0 to point to our caller's TRA and
+    %FN to point to the new function.  Unless we go out of line to do
+    tail calls, we need some register not involved in the calling
+    sequence to hold the current function, since it might get GCed
+    otherwise.  (The odds of this happening are low, but non-zero.)  
+
+[5] rbp gets a snapshot of the stack pointer (rsp) so that when adjustments are made to rsp 
+    (i.e. reserving space for local variables or pushing values on to the stack), local variables
+    and function parameters are still accessible from a constant offset from rbp.
+    (https://stackoverflow.com/questions/41912684/what-is-the-purpose-of-the-rbp-register-in-x86-64-assembler)  
+
+** ARM-32 (see #P"ccl:compiler;ARM;arm-arch.lisp")  
+  
+| ARM Name | CCL Name                             | Boxed | Unboxed | Width |
+|----------|--------------------------------------|-------|---------|-------|
+| r0       | imm0                                 |       |         | 32    |
+| r1       | imm1                                 |       |         | 32    |
+| r2       | imm2, nargs                          |       |         | 32    |
+| r3       | rcontext                             |       |         | 32    |
+| r4       | arg_z                               |       |         | 32    |
+| r5       | arg_y                               |       |         | 32    |
+| r6       | arg_x                               |       |         | 32    |
+| r7       | temp0                                |       |         | 32    |
+| r8       | temp1, next-method-context[2], fname |       |         | 32    |
+| r9       | temp2, nfn[1]                        |       |         | 32    |
+| r10      | vsp                                  |       |         | 32    |
+| r11      | fn                                   |       |         | 32    |
+| r12      | allocptr                             |       |         | 32    |
+| r13      | sp                                   |       |         | 32    |
+| r14      | lr                                   |       |         | 32    |
+| r15      | pc                                   |       |         | 32    |
+|----------|--------------------------------------|-------|---------|-------|
+
+(plus FP registers not listed here. single-float-zero is in s30)
+
+[1] Calling sequence may pass additional arguments in temp registers. "nfn" (new function) is always passed; it's the new value of "fn".
+
+[2] Only for CLOS methods
+
+** PowerPC (PPC-32 and PPC-64) (see #P"ccl:compiler;PPC;ppc-arch.lisp")
+
+| PPC Name | CCL Name                       | Boxed  | Unboxed | Width | Comment                                                                     |
+|----------|--------------------------------|--------|---------|-------|-----------------------------------------------------------------------------|
+| r0       | rzero                          |        |         | 32/64 | Always contains 0; not as handy as it sounds.                               |
+| r1       | sp                             |        |         | 32/64 | The control stack.  Aligned on 16-byte boundary.                            |
+| r2       | target-1                       |        |         | 32/64 | volatile reg on Darwin, tp or TOC on Linux.                                 |
+| r3       | imm0                           |        | x       | 32/64 | Unboxed, volatile.                                                          |
+| r4       | imm1                           |        | x       | 32/64 | Unboxed, volatile.                                                          |
+| r5       | imm2                           |        | x       | 32/64 | Unboxed, volatile.                                                          |
+| r6       | imm3                           |        | x       | 32/64 | Unboxed, volatile.                                                          |
+| r7       | imm4                           |        | x       | 32/64 | Unboxed, volatile.                                                          |
+| r8       | imm5                           |        | x       | 32/64 | Unboxed, volatile.                                                          |
+| r9       | allocptr                       |        |         | 32/64 |                                                                             |
+| r10      | allocbase                      |        |         | 32/64 |                                                                             |
+| r11      | nargs                          |        |         | 32/64 | Volatile.  SHOULDN'T be used for tag extraction. (TWI handler confusion.)   |
+| r12      | tsp                            |        |         | 32/64 | Temp-stack pointer.                                                         |
+| r13      | target-2                       |        |         | 32/64 |                                                                             |
+| r14      | loc-pc                         | [4]    |         | 32/64 | for return PC only.                                                         |
+| r15      | vsp                            |        |         | 32/64 | Value stack pointer; grows towards 0.                                       |
+| r16      | fn                             | x  [3] |         | 32/64 | Current function (constants vector).                                        |
+| r17      | temp3, fname                   | x      |         | 32/64 | Boxed, volatile registers. Some may be defined on function entry.           |
+| r18      | temp2, nfn [1]                 | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r19      | temp1, next-method-context [2] | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r20      | temp0                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r21      | arg_x                         | x      |         | 32/64 | Next-to-next-to-last function arg.                                          |
+| r22      | arg_y                         | x      |         | 32/64 | Next-to-last function argument.                                             |
+| r23      | arg_z                         | x      |         | 32/64 | Last function argument.                                                     |
+| r24      | save7                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r25      | save6                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r26      | save5                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r27      | save4                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r28      | save3                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r29      | save2                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r30      | save1                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| r31      | save0                          | x      |         | 32/64 | Boxed, nonvolatile.                                                         |
+| fp0      |                                |        | x       | 64    | [SVS assumes all these are unboxed, but I'm not certain]                    |
+| fp1      |                                |        | x       | 64    |                                                                             |
+| fp2      |                                |        | x       | 64    |                                                                             |
+| fp3      |                                |        | x       | 64    |                                                                             |
+| fp4      |                                |        | x       | 64    |                                                                             |
+| fp5      |                                |        | x       | 64    |                                                                             |
+| fp6      |                                |        | x       | 64    |                                                                             |
+| fp7      |                                |        | x       | 64    |                                                                             |
+| fp8      |                                |        | x       | 64    |                                                                             |
+| fp9      |                                |        | x       | 64    |                                                                             |
+| fp10     |                                |        | x       | 64    |                                                                             |
+| fp11     |                                |        | x       | 64    |                                                                             |
+| fp12     |                                |        | x       | 64    |                                                                             |
+| fp13     |                                |        | x       | 64    |                                                                             |
+| fp14     |                                |        | x       | 64    |                                                                             |
+| fp15     |                                |        | x       | 64    |                                                                             |
+| fp16     |                                |        | x       | 64    |                                                                             |
+| fp17     |                                |        | x       | 64    |                                                                             |
+| fp18     |                                |        | x       | 64    |                                                                             |
+| fp19     |                                |        | x       | 64    |                                                                             |
+| fp20     |                                |        | x       | 64    |                                                                             |
+| fp21     |                                |        | x       | 64    |                                                                             |
+| fp22     |                                |        | x       | 64    |                                                                             |
+| fp23     |                                |        | x       | 64    |                                                                             |
+| fp24     |                                |        | x       | 64    |                                                                             |
+| fp25     |                                |        | x       | 64    |                                                                             |
+| fp26     |                                |        | x       | 64    |                                                                             |
+| fp27     |                                |        | x       | 64    |                                                                             |
+| fp28     |                                |        | x       | 64    |                                                                             |
+| fp29     |                                |        | x       | 64    |                                                                             |
+| fp30     | fp-s32conv                     |        | x       | 64    | Also handy to have #x4330000080000000 in an fpr, for s32->float conversion. |
+| fp31     | fp-zero                        |        | x       | 64    | It's handy to have 0.0 in an fpr                                            |
+|----------|--------------------------------|--------|---------|-------|-----------------------------------------------------------------------------|
+(plus vector registers not listed here)  
+
+[1] Calling sequence may pass additional arguments in temp registers.
+  
+    "nfn" (new function) is always passed; it's the new value of "fn". 
+   
+[2] CLOS may pass the context for, e.g.., CALL-NEXT-METHOD in the "next-method-context" register.  
+  
+[3] In mcldoc.pdf which describes the PPC implementation of MCL, GB says "The GC assumes that R16-R31 contain tagged lisp objects."  
+  
+[4] ibid, "The "loc_g " [sic] register (R14) is treated as a tagged object if its tag is not TAG FIXNUM; otherwise, it is treated as a pointer INTO a gvector. (Such pointers are used internally to note intergenerational stores.)"
+
+** MC68000 (MCL) [and general descriptions we try to maintain across platforms]  
+
+| Motorola Name | MCL Name    | Notes                                        |
+|---------------|-------------|----------------------------------------------|
+| d0            | acc, arg_z | Return value, last argument                  |
+| d1            | arg_y      | Next to last argument                        |
+| d2            | arg_x      | Second to last argument                      |
+| d3            | [none]      |                                              |
+| d4            | nargs       | Number of arguments * 4                      |
+| d5            | dsave0      |                                              |
+| d6            | dsave1      |                                              |
+| d7            | dsave2      |                                              |
+| a0            | atemp0      |                                              |
+| a1            | atemp1      |                                              |
+| a2            | asave0      |                                              |
+| a3            | asave1      |                                              |
+| a4            | nil         | The symbol NIL                               |
+| a5            |             | (subprims are referenced as offsets from a5) |
+| a6            | vsp         | Value stack                                  |
+| a7            | sp          | Control stack pointer                        |
