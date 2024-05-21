@@ -45,6 +45,12 @@ called acode. It can sometimes be helpful to see that.
       (FUNCALL (IMMEDIATE FACT) (SUB2 (LEXICAL-REFERENCE N) 1)))))
 ```
 
+### acode transformation
+Generally, acode trees will get walked and rewritten via
+`rewrite-acode-form`. See [compiler/acode-rewrite.lisp](https://github.com/Clozure/ccl/blob/master/compiler/acode-rewrite.lisp)
+for the rewrite functions.  If you suspect something is going wrong in this
+area, you might want to make `rewrite-acode-form` a no-op.
+
 ## Look at vinsns
 The compiler backend turns the intermediate representation into
 a compiled function. Sometimes it can help to see what vinsns
