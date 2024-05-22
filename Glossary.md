@@ -34,6 +34,11 @@
     then all references to the variable can be replaced by references
     to the simple expression in question. This process is called "punting".
   </dd>
+  <dt>tagged return address</dt>
+  <dd>
+    On x86, the call instruction unconditionally pushes a return address onto the stack.
+    The compiler aligns the call instruction (via insertion of nop instructions) such
+    that the pushed return address will have a special tag that the GC can recognize.
   <dt>uuo</dt>
   <dd>
     An "unimplemented user operation".  Sometimes called a trap (after the PowerPC instructions).
@@ -45,5 +50,11 @@
     A memory-allocated object with a header word that describes the object's type
     and the number of elements it contains. (The name comes from Spice Lisp.)
   </dd>
-  
+  <dt>value stack</dt>
+  <dd>
+    A stack that contains tagged lisp objects (nodes) such as function arguments,
+    local variables, and other stack-allocated lisp objects. The contents of the
+    value stack between its bottom and top are always unambiguously nodes.
+  </dd>
+
 </dl>
