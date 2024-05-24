@@ -10,6 +10,12 @@ loop heads and function calls). This would presumably let us avoid the complicat
 when suspending a thread asynchronously. As an extra benefit, it might make dealing with workqueue threads (which ignore
 signals, and are a part of Darwin's Grand Central Dispatch) more tractable.
 
+Marc Feely wrote https://dl.acm.org/doi/10.1145/165180.165205 titled _Polling efficiently on stock hardware_.
+
+Java has used an unmapped page in order poll for whether a GC is needed. On x86, one writes `test addr` where addr is on a special memory page. The page is normally mapped, but when the runtime wants to suspend the thread, it unmaps the page, causing the access to generate SIGSEGV, which the runtime can then handle.
+
+https://psy-lob-saw.blogspot.com/2014/03/where-is-my-safepoint.html
+
 ## Runtime
 
 Might it be possible to reorganize CCL so that it could be linked into other software as a shared library? This seems like it
